@@ -1,5 +1,28 @@
 # AI Repository Assistant
 
+## Python MVP
+
+The initial standard-library implementation is organized under `AGENT/`:
+
+- `AGENT/agent1_repository_analysis` scans a local directory or shallow-clones a GitHub repository, then reports detected languages, build tools, frameworks, project folders, and test-file counts.
+- `AGENT/agent2_code_review` reports selected risky source patterns and missing conventional test files, with severity and confidence ratings. These deterministic checks are an MVP, not a substitute for an AI-backed review or human review.
+- `AGENT/agent3_code_changes` creates a risk plan and applies a supplied unified diff only after explicit approval, in a separate Git worktree. Test commands are passed as argument lists, not shell strings.
+- `AGENT/shared` contains the bounded repository scanner used by Agents 1 and 2.
+
+Run commands from the repository root with Python 3.11 or later:
+
+```powershell
+python -m AGENT.agent1_repository_analysis .
+python -m AGENT.agent1_repository_analysis https://github.com/owner/repository --format json
+python -m AGENT.agent2_code_review .
+python -m AGENT.agent2_code_review . --format json
+python -m AGENT.agent3_code_changes plan --request "Update the login flow" --file src/login.py --output change-plan.json
+python -m AGENT.agent3_code_changes apply --repository . --plan change-plan.json --patch proposed.patch --approve --test python -m unittest discover -s tests
+python -m unittest discover -s tests -v
+```
+
+Agent 3 does not generate code itself: it consumes a proposed patch, requires the explicit `--approve` flag, and preserves its worktree for inspection if patch application or tests fail. Review the plan and patch before approving.
+
 ## Overview
 
 The goal of this project is to build three AI agents that help developers **understand, review, and make changes to software repositories**.

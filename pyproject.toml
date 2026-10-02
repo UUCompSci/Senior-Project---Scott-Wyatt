@@ -1,0 +1,9 @@
+[project]
+name = "repository-agents"
+version = "0.1.0"
+description = "Repository analysis, code review, and approval-gated change tools"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.unittest]
+test-dir = "tests"
