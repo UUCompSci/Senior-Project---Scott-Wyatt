@@ -12,6 +12,7 @@ The initial standard-library implementation is organized under `AGENT/`:
 Run commands from the repository root with Python 3.11 or later:
 
 ```powershell
+python -m AGENT.web_gui
 python -m AGENT.agent1_repository_analysis .
 python -m AGENT.agent1_repository_analysis https://github.com/owner/repository --format json
 python -m AGENT.agent2_code_review .
@@ -20,6 +21,12 @@ python -m AGENT.agent3_code_changes plan --request "Update the login flow" --fil
 python -m AGENT.agent3_code_changes apply --repository . --plan change-plan.json --patch proposed.patch --approve --test python -m unittest discover -s tests
 python -m unittest discover -s tests -v
 ```
+
+### Web GUI
+
+Start the local web interface from the repository root with `python -m AGENT.web_gui`, then open `http://127.0.0.1:8000`. Choose a repository using a local path or GitHub URL, or drop/select a repository folder. Uploaded folders are kept in a temporary directory only for the duration of an agent run. The server binds to loopback and uses only the Python standard library.
+
+The interface provides repository analysis, code review, and change planning. Agent 3 can apply a supplied unified diff only when using a local Git repository path, after explicit approval; it creates a separate Git worktree as described below. Folder uploads are not Git clones and therefore cannot be used for patch application.
 
 Agent 3 does not generate code itself: it consumes a proposed patch, requires the explicit `--approve` flag, and preserves its worktree for inspection if patch application or tests fail. Review the plan and patch before approving.
 

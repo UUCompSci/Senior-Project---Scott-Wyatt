@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111719">
+    <title>Repository Agents</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Repository Agents home">
+          <span class="brand-mark">R<span>.</span></span>
+          <span class="brand-name">repo<span>pilot</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <button class="nav-item active" type="button" data-scroll="workspace">
+          <span class="nav-icon">⌂</span> Repository
+        </button>
+        <div class="sidebar-bottom">
+          <div class="local-status"><span class="status-dot"></span><span>Local workspace</span></div>
+          <p>Runs on your machine.<br>Repository files stay local.</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">Workspace <span>/</span> <strong>New session</strong></div>
+          <div class="topbar-right"><span class="local-pill"><span class="status-dot"></span> Local only</span></div>
+        </header>
+
+        <section class="page-heading" id="workspace">
+          <div>
+            <div class="eyebrow">YOUR AI ENGINEERING WORKSPACE</div>
+            <h1>Put your repo to work.</h1>
+            <p>Drop in a repository, choose an agent, and get moving.</p>
+          </div>
+          <div class="heading-mark" aria-hidden="true"><span>✳</span></div>
+        </section>
+
+        <section class="repository-section" aria-labelledby="repo-title">
+          <div class="section-title-row">
+            <div><h2 id="repo-title">Choose a repository</h2><p>Use a local path, GitHub URL, or drop a folder below.</p></div>
+            <span class="step-number">01 <span>/ 02</span></span>
+          </div>
+          <div class="repo-input-row">
+            <label class="path-input-wrap">
+              <span class="input-icon">⌕</span>
+              <input id="repo-source" type="text" placeholder="C:\Users\you\projects\my-repo or https://github.com/owner/repo" autocomplete="off">
+            </label>
+            <button id="browse-folder" class="button button-secondary" type="button"><span>＋</span> Choose folder</button>
+            <input id="folder-input" type="file" webkitdirectory multiple hidden>
+          </div>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop a repository folder or files here, or choose a folder">
+            <div class="drop-icon"><span>↓</span></div>
+            <div class="drop-copy"><strong>Drag a repository folder here</strong><span>or click to browse your files</span></div>
+            <span class="drop-format">LOCAL FOLDER</span>
+          </div>
+          <div id="repo-selection" class="repo-selection" hidden>
+            <span class="repo-selection-icon">▤</span>
+            <span><strong id="repo-name">Repository ready</strong><small id="repo-details"></small></span>
+            <button id="clear-repo" class="icon-button" type="button" aria-label="Clear selected repository">×</button>
+          </div>
+        </section>
+
+        <section class="agents-section" aria-labelledby="agents-title">
+          <div class="section-title-row">
+            <div><div class="agent-heading"><span class="step-number">02 <span>/ 02</span></span><div><h2 id="agents-title">Choose your agent</h2><p>Pick a task to run against this repository.</p></div></div></div>
+            <span id="ready-indicator" class="ready-indicator"><span class="status-dot"></span> Awaiting repository</span>
+          </div>
+
+          <div class="agent-grid">
+            <article class="agent-card">
+              <div class="card-top"><span class="agent-icon analysis-icon">⌘</span><span class="card-label">UNDERSTAND</span></div>
+              <h3>Repository analysis</h3>
+              <p>Map out the tech stack, project structure, key files, and architecture.</p>
+              <div class="card-footer"><span class="agent-meta">Stack · Structure · Overview</span><button class="button button-run" data-agent="analysis" type="button">Run analysis <span>→</span></button></div>
+            </article>
+            <article class="agent-card">
+              <div class="card-top"><span class="agent-icon review-icon">◈</span><span class="card-label">IMPROVE</span></div>
+              <h3>Code review</h3>
+              <p>Surface risky patterns and testing gaps with severity and confidence ratings.</p>
+              <div class="card-footer"><span class="agent-meta">Findings · Severity · Tests</span><button class="button button-run" data-agent="review" type="button">Run review <span>→</span></button></div>
+            </article>
+            <article class="agent-card change-card">
+              <div class="card-top"><span class="agent-icon change-icon">✳</span><span class="card-label">MAKE A CHANGE</span></div>
+              <h3>Change planner</h3>
+              <p>Describe a change and review a risk-rated plan before applying a patch.</p>
+              <label class="change-request-label" for="change-request">What would you like to change?</label>
+              <textarea id="change-request" rows="2" placeholder="e.g. Add input validation to the sign-up form"></textarea>
+              <label class="change-request-label" for="affected-files">Files in scope <span>(comma separated)</span></label>
+              <input id="affected-files" class="files-input" type="text" placeholder="src/signup.py, tests/test_signup.py">
+              <div class="card-footer"><span class="agent-meta">Plan · Risk · Approval gated</span><button class="button button-run" data-agent="change-plan" type="button">Create plan <span>→</span></button></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="change-apply" class="change-apply" hidden>
+          <div class="apply-heading"><div><span class="card-label">NEXT STEP</span><h2>Apply an approved patch</h2><p>Agent 3 applies supplied diffs in a separate Git worktree. Your current checkout stays untouched.</p></div><span class="approval-badge">EXPLICIT APPROVAL REQUIRED</span></div>
+          <label class="change-request-label" for="patch-input">Unified diff</label>
+          <textarea id="patch-input" class="patch-input" rows="7" placeholder="Paste the proposed unified diff here..."></textarea>
+          <label class="test-label" for="test-commands">Optional test command <span>(one command per line, arguments split by spaces)</span></label>
+          <input id="test-commands" class="files-input" type="text" placeholder="python -m unittest discover -s tests">
+          <label class="approval-check"><input id="approve-patch" type="checkbox"><span>I reviewed this patch and approve applying it to an isolated worktree.</span></label>
+          <button id="apply-patch" class="button button-approve" type="button" disabled>Apply approved patch <span>→</span></button>
+        </section>
+
+        <section id="result-section" class="result-section" hidden>
+          <div class="result-header"><div><span class="card-label">AGENT OUTPUT</span><h2 id="result-title">Results</h2></div><button id="copy-result" class="button button-secondary" type="button">Copy output</button></div>
+          <div id="result-content" class="result-content"></div>
+        </section>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <footer><span>repo<span class="footer-accent">pilot</span></span><span>Designed for your workflow. Kept on your machine.</span></footer>
+      </main>
+    </div>
+  </body>
+</html>
