@@ -1,4 +1,4 @@
-# AI Repository Assistant
+# Scott's Advice
 
 ## Python MVP
 
@@ -22,9 +22,9 @@ python -m AGENT.agent3_code_changes apply --repository . --plan change-plan.json
 python -m unittest discover -s tests -v
 ```
 
-### Web GUI
+### Scott's Advice web GUI
 
-Start the local web interface from the repository root with `python -m AGENT.web_gui`, then open `http://127.0.0.1:8000`. Choose a repository using a local path or GitHub URL, or drop/select a repository folder. Uploaded folders are kept in a temporary directory only for the duration of an agent run. The server binds to loopback and uses only the Python standard library.
+Start Scott's Advice from the repository root with `python -m AGENT.web_gui`, then open `http://127.0.0.1:8000`. Choose a repository using a local path or GitHub URL, or drop/select a repository folder. Uploaded folders are kept in a temporary directory only for the duration of an agent run. The server binds to loopback and uses only the Python standard library.
 
 The interface provides repository analysis, code review, and change planning. Agent 3 can apply a supplied unified diff only when using a local Git repository path, after explicit approval; it creates a separate Git worktree as described below. Folder uploads are not Git clones and therefore cannot be used for patch application.
 

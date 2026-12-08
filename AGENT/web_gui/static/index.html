@@ -4,16 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111719">
-    <title>Repository Agents</title>
+    <title>Scott's Advice</title>
     <link rel="stylesheet" href="/static/styles.css">
     <script src="/static/app.js" defer></script>
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
-        <a class="brand" href="/" aria-label="Repository Agents home">
-          <span class="brand-mark">R<span>.</span></span>
-          <span class="brand-name">repo<span>pilot</span></span>
+        <a class="brand" href="/" aria-label="Scott's Advice home">
+          <span class="brand-mark">S<span>.</span></span>
+          <span class="brand-name">Scott's <span>Advice</span></span>
         </a>
         <div class="workspace-label">WORKSPACE</div>
         <button class="nav-item active" type="button" data-scroll="workspace">
@@ -102,7 +102,7 @@
           <label class="change-request-label" for="patch-input">Unified diff</label>
           <textarea id="patch-input" class="patch-input" rows="7" placeholder="Paste the proposed unified diff here..."></textarea>
           <label class="test-label" for="test-commands">Optional test command <span>(one command per line, arguments split by spaces)</span></label>
-          <input id="test-commands" class="files-input" type="text" placeholder="python -m unittest discover -s tests">
+          <textarea id="test-commands" class="files-input test-commands-input" rows="2" placeholder="python -m unittest discover -s tests"></textarea>
           <label class="approval-check"><input id="approve-patch" type="checkbox"><span>I reviewed this patch and approve applying it to an isolated worktree.</span></label>
           <button id="apply-patch" class="button button-approve" type="button" disabled>Apply approved patch <span>→</span></button>
         </section>
@@ -113,7 +113,7 @@
         </section>
 
         <div id="toast" class="toast" role="status" aria-live="polite"></div>
-        <footer><span>repo<span class="footer-accent">pilot</span></span><span>Designed for your workflow. Kept on your machine.</span></footer>
+        <footer><span>Scott's <span class="footer-accent">Advice</span></span><span>Designed for your workflow. Kept on your machine.</span></footer>
       </main>
     </div>
   </body>

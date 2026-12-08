@@ -149,7 +149,7 @@ class AgentRequestHandler(BaseHTTPRequestHandler):
             self._send_json(403, {"error": "Requests must use the local interface."})
             return
         origin = self.headers.get("Origin")
-        if origin and not _is_local_origin(origin):
+        if origin and not _is_local_origin(origin, self.headers.get("Host", "")):
             self._send_json(403, {"error": "Cross-origin requests are not allowed."})
             return
         try:
@@ -222,13 +222,27 @@ class AgentRequestHandler(BaseHTTPRequestHandler):
 
 
 def _is_local_host(host: str) -> bool:
-    hostname = host.rsplit(":", 1)[0].strip("[]").lower()
+    try:
+        hostname = urlparse(f"//{host}").hostname
+    except ValueError:
+        return False
     return hostname in {"127.0.0.1", "localhost", "::1"}
 
 
-def _is_local_origin(origin: str) -> bool:
-    parsed = urlparse(origin)
-    return parsed.scheme in {"http", "https"} and parsed.hostname in {"127.0.0.1", "localhost", "::1"}
+def _is_local_origin(origin: str, host: str) -> bool:
+    try:
+        parsed = urlparse(origin)
+        request_host = urlparse(f"//{host}")
+        origin_port = parsed.port or 80
+        request_port = request_host.port or 80
+    except ValueError:
+        return False
+    return (
+        parsed.scheme == "http"
+        and parsed.hostname in {"127.0.0.1", "localhost", "::1"}
+        and parsed.hostname == request_host.hostname
+        and origin_port == request_port
+    )
 
 
 def main() -> None:
@@ -240,11 +254,11 @@ def main() -> None:
         parser.error("The web interface must bind to localhost.")
 
     server = ThreadingHTTPServer((args.host, args.port), AgentRequestHandler)
-    print(f"Repository Agents UI: http://127.0.0.1:{args.port}")
+    print(f"Scott's Advice: http://127.0.0.1:{args.port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nStopping Repository Agents UI.")
+        print("\nStopping Scott's Advice.")
     finally:
         server.server_close()
 

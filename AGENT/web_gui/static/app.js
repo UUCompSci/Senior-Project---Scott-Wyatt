@@ -97,18 +97,18 @@ async function droppedFiles(dataTransfer) {
 }
 
 async function postAgent(agent, extra = {}) {
-  const repo = selectedRepository();
-  const payload = {
-    ...repo,
-    agent,
-    ...extra,
-    uploaded_repository: Boolean(repo.files),
-  };
   const button = runButtons.find((item) => item.dataset.agent === agent) || $("#apply-patch");
   const original = button.innerHTML;
   button.disabled = true;
   button.innerHTML = 'Running… <span class="spinner"></span>';
   try {
+    const repo = selectedRepository();
+    const payload = {
+      ...repo,
+      agent,
+      ...extra,
+      uploaded_repository: Boolean(repo.files),
+    };
     let response;
     if (repo.files) {
       const form = new FormData();
